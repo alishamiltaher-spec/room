@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية أبو يوسف التقنية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg: #07080d;
+  --surface: #0e0f18;
+  --card: #13141f;
+  --card2: #181926;
+  --border: #1f2035;
+  --border2: #2a2b45;
+  --text: #e2e4f0;
+  --muted: #6b6d8a;
+  --muted2: #9294b0;
+
+  /* section colors */
+  --cam: #00c4ff;
+  --mob: #ff6b35;
+  --fix: #00e676;
+  --usb: #ffd600;
+
+  --cam-glow: rgba(0,196,255,0.12);
+  --mob-glow: rgba(255,107,53,0.12);
+  --fix-glow: rgba(0,230,118,0.12);
+  --usb-glow: rgba(255,214,0,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed;
+  right: 0; top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 1.4rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo .title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.sidebar-logo .sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.sidebar-logo .badge {
+  display: inline-block;
+  background: rgba(0,196,255,0.1);
+  border: 1px solid rgba(0,196,255,0.25);
+  color: var(--cam);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+nav { flex: 1; overflow-y: auto; padding: 0.8rem 0; }
+
+.nav-section {
+  padding: 0.3rem 1rem 0.1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  border-right: 3px solid transparent;
+  font-size: 0.88rem;
+  color: var(--muted2);
+  position: relative;
+}
+
+.nav-item:hover { background: var(--card); color: var(--text); }
+.nav-item.active { color: var(--text); background: var(--card); }
+.nav-item.active[data-color="cam"] { border-right-color: var(--cam); color: var(--cam); }
+.nav-item.active[data-color="mob"] { border-right-color: var(--mob); color: var(--mob); }
+.nav-item.active[data-color="fix"] { border-right-color: var(--fix); color: var(--fix); }
+.nav-item.active[data-color="usb"] { border-right-color: var(--usb); color: var(--usb); }
+
+.nav-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── MAIN ── */
+#main {
+  margin-right: 260px;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,196,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,196,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(0,196,255,0.06); top: -100px; right: -100px; }
+.orb2 { width: 300px; height: 300px; background: rgba(255,107,53,0.05); bottom: -50px; left: -50px; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0,196,255,0.08);
+  border: 1px solid rgba(0,196,255,0.2);
+  color: var(--cam);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+
+h1 .hl { color: var(--cam); }
+
+.hero-desc {
+  color: var(--muted2);
+  font-size: 1rem;
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 700px;
+  width: 100%;
+  animation: fadeUp 0.5s 0.3s ease both;
+}
+
+.module-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.22s;
+  text-align: right;
+  position: relative;
+  overflow: hidden;
+}
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+.module-card[data-c="cam"]::before { background: radial-gradient(circle at top right, var(--cam-glow), transparent 70%); }
+.module-card[data-c="mob"]::before { background: radial-gradient(circle at top right, var(--mob-glow), transparent 70%); }
+.module-card[data-c="fix"]::before { background: radial-gradient(circle at top right, var(--fix-glow), transparent 70%); }
+.module-card[data-c="usb"]::before { background: radial-gradient(circle at top right, var(--usb-glow), transparent 70%); }
+
+.module-card:hover { transform: translateY(-3px); }
+.module-card:hover::before { opacity: 1; }
+.module-card:hover[data-c="cam"] { border-color: rgba(0,196,255,0.35); }
+.module-card:hover[data-c="mob"] { border-color: rgba(255,107,53,0.35); }
+.module-card:hover[data-c="fix"] { border-color: rgba(0,230,118,0.35); }
+.module-card:hover[data-c="usb"] { border-color: rgba(255,214,0,0.35); }
+
+.mod-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+.mod-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.3rem; }
+.mod-desc { font-size: 0.78rem; color: var(--muted2); line-height: 1.6; }
+.mod-count { font-size: 0.7rem; margin-top: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 100px; display: inline-block; font-weight: 600; }
+
+.mod-card[data-c="cam"] .mod-count { background: rgba(0,196,255,0.1); color: var(--cam); }
+.module-card[data-c="cam"] .mod-title { color: var(--cam); }
+.module-card[data-c="mob"] .mod-title { color: var(--mob); }
+.module-card[data-c="fix"] .mod-title { color: var(--fix); }
+.module-card[data-c="usb"] .mod-title { color: var(--usb); }
+
+.mod-count-cam { background: rgba(0,196,255,0.1); color: var(--cam); }
+.mod-count-mob { background: rgba(255,107,53,0.1); color: var(--mob); }
+.mod-count-fix { background: rgba(0,230,118,0.1); color: var(--fix); }
+.mod-count-usb { background: rgba(255,214,0,0.1); color: var(--usb); }
+
+/* ── CONTENT PAGES ── */
+.page { display: none; padding: 2rem; min-height: 100vh; }
+.page.active { display: block; animation: fadeUp 0.3s ease; }
+
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 6px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.tag-cam { background: rgba(0,196,255,0.1); color: var(--cam); border: 1px solid rgba(0,196,255,0.2); }
+.tag-mob { background: rgba(255,107,53,0.1); color: var(--mob); border: 1px solid rgba(255,107,53,0.2); }
+.tag-fix { background: rgba(0,230,118,0.1); color: var(--fix); border: 1px solid rgba(0,230,118,0.2); }
+.tag-usb { background: rgba(255,214,0,0.1); color: var(--usb); border: 1px solid rgba(255,214,0,0.2); }
+
+.page-title { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.4rem; }
+.page-subtitle { color: var(--muted2); font-size: 0.9rem; }
+
+/* ACCORDION */
+.accordion { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.acc-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.acc-item.open { border-color: var(--border2); }
+
+.acc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.3rem;
+  cursor: pointer;
+  gap: 1rem;
+  user-select: none;
+}
+
+.acc-header:hover { background: var(--card2); }
+
+.acc-left { display: flex; align-items: center; gap: 0.9rem; }
+.acc-num {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+}
+
+.num-cam { background: rgba(0,196,255,0.12); color: var(--cam); }
+.num-mob { background: rgba(255,107,53,0.12); color: var(--mob); }
+.num-fix { background: rgba(0,230,118,0.12); color: var(--fix); }
+.num-usb { background: rgba(255,214,0,0.12); color: var(--usb); }
+
+.acc-title { font-size: 0.95rem; font-weight: 700; }
+.acc-title small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-top: 0.1rem; }
+
+.acc-arrow {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.25s, background 0.2s;
+}
+
+.acc-item.open .acc-arrow { transform: rotate(180deg); background: var(--border2); }
+
+.acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.acc-body-inner {
+  padding: 0 1.3rem 1.3rem;
+  font-size: 0.9rem;
+  color: #b0b2cc;
+  line-height: 1.9;
+}
+
+/* CONTENT BLOCKS */
+.info-block {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+  border-right: 3px solid transparent;
+}
+
+.info-block.cam { border-right-color: var(--cam); }
+.info-block.mob { border-right-color: var(--mob); }
+.info-block.fix { border-right-color: var(--fix); }
+.info-block.usb { border-right-color: var(--usb); }
+
+.info-block strong { color: var(--text); }
+
+.tip-box {
+  display: flex;
+  gap: 0.8rem;
+  background: rgba(255,214,0,0.05);
+  border: 1px solid rgba(255,214,0,0.15);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.8rem 0;
+  font-size: 0.88rem;
+}
+
+.tip-box .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+.tip-box p { color: #ccc; line-height: 1.7; }
+.tip-box strong { color: var(--usb); }
+
+.warn-box {
+  display: flex;
+  gap: 0.8rem;
+  background: rgba(255,50,50,0.05);
+  border: 1px solid rgba(255,80,80,0.2);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.8rem 0;
+  font-size: 0.88rem;
+}
+.warn-box .tip-icon { font-size: 1.1rem; flex-shrink: 0; }
+.warn-box p { color: #ccc; line-height: 1.7; }
+.warn-box strong { color: #ff6b6b; }
+
+.steps-list { list-style: none; margin: 0.5rem 0; }
+.steps-list li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.steps-list li:last-child { border-bottom: none; }
+.step-n {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--border2);
+  color: var(--muted2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+
+.kv-item {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+.kv-key { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.15rem; }
+.kv-val { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0.7rem 0; }
+.compare-table th {
+  padding: 0.6rem 0.8rem;
+  background: var(--surface);
+  color: var(--muted2);
+  font-weight: 700;
+  text-align: right;
+  font-size: 0.78rem;
+}
+.compare-table td {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--border);
+  color: #b8bada;
+}
+.compare-table tr:hover td { background: var(--surface); }
+
+.badge-inline {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.2rem;
+}
+.b-cam { background: rgba(0,196,255,0.1); color: var(--cam); }
+.b-mob { background: rgba(255,107,53,0.1); color: var(--mob); }
+.b-fix { background: rgba(0,230,118,0.1); color: var(--fix); }
+.b-usb { background: rgba(255,214,0,0.1); color: var(--usb); }
+.b-red { background: rgba(255,80,80,0.1); color: #ff6b6b; }
+
+h4 { font-size: 0.88rem; color: var(--text); margin: 0.8rem 0 0.4rem; font-weight: 700; }
+
+/* MOBILE BOTTOM NAV */
+.mob-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 0.6rem;
+  z-index: 200;
+  gap: 0.3rem;
+  overflow-x: auto;
+}
+
+/* ANIM */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-right: 0; padding-bottom: 80px; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 1.6rem; }
+  .mob-nav { display: flex; }
+  .mob-btn {
+    flex: 1; min-width: 60px;
+    background: none; border: none;
+    color: var(--muted);
+    padding: 0.4rem 0.3rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.62rem;
+    text-align: center;
+    transition: all 0.18s;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  }
+  .mob-btn .mob-icon { font-size: 1.3rem; }
+  .mob-btn.active { color: var(--cam); background: rgba(0,196,255,0.07); }
+  .mob-btn.active[data-c="mob"] { color: var(--mob); background: rgba(255,107,53,0.07); }
+  .mob-btn.active[data-c="fix"] { color: var(--fix); background: rgba(0,230,118,0.07); }
+  .mob-btn.active[data-c="usb"] { color: var(--usb); background: rgba(255,214,0,0.07); }
+  .kv-grid { grid-template-columns: 1fr; }
+  .page { padding: 1.2rem; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 10px; }
+
+/* HAMBURGER */
+.ham-btn {
+  display: none;
+  position: fixed;
+  top: 1rem; left: 1rem;
+  z-index: 300;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  align-items: center; justify-content: center;
+}
+@media (max-width: 768px) { .ham-btn { display: flex; } }
+
+.overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 99;
+  background: rgba(0,0,0,0.6);
+}
+.overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<button class="ham-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- ── SIDEBAR ── -->
+<div id="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">TECH ACADEMY</div>
+    <div class="title">أكاديمية أبو يوسف</div>
+    <div class="sub">دليلك التقني الشامل</div>
+  </div>
+
+  <nav>
+    <div class="nav-section">الأقسام</div>
+    <div class="nav-item active" data-color="cam" onclick="showPage('home')">
+      <span class="nav-icon">🏠</span> الرئيسية
+    </div>
+
+    <div class="nav-section">📹 كاميرات المراقبة</div>
+    <div class="nav-item" data-color="cam" onclick="showPage('cam1')">
+      <span class="nav-icon">⚡</span> Analog vs IP
+    </div>
+    <div class="nav-item" data-color="cam" onclick="showPage('cam2')">
+      <span class="nav-icon">🎯</span> أنواع الكاميرات
+    </div>
+    <div class="nav-item" data-color="cam" onclick="showPage('cam3')">
+      <span class="nav-icon">🔧</span> المواصفات
+    </div>
+    <div class="nav-item" data-color="cam" onclick="showPage('cam4')">
+      <span class="nav-icon">🛠️</span> التنصيب الاحترافي
+    </div>
+    <div class="nav-item" data-color="cam" onclick="showPage('cam5')">
+      <span class="nav-icon">📱</span> الربط على الإنترنت
+    </div>
+
+    <div class="nav-section">📱 اختيار الموبايل</div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob1')">
+      <span class="nav-icon">🖥️</span> الشاشة
+    </div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob2')">
+      <span class="nav-icon">🧠</span> المعالج
+    </div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob3')">
+      <span class="nav-icon">💾</span> الرام والتخزين
+    </div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob4')">
+      <span class="nav-icon">📷</span> الكاميرا
+    </div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob5')">
+      <span class="nav-icon">🔋</span> البطارية والشحن
+    </div>
+    <div class="nav-item" data-color="mob" onclick="showPage('mob6')">
+      <span class="nav-icon">📊</span> جدول التصنيف
+    </div>
+
+    <div class="nav-section">🔧 صيانة الموبايل</div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix1')">
+      <span class="nav-icon">💾</span> امتلاء الذاكرة
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix2')">
+      <span class="nav-icon">🔋</span> استنزاف البطارية
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix3')">
+      <span class="nav-icon">🔄</span> Boot Loop
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix4')">
+      <span class="nav-icon">🏪</span> متجر بلاي
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix5')">
+      <span class="nav-icon">🦠</span> اختراق وإعلانات
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix6')">
+      <span class="nav-icon">🔊</span> مشاكل السماعة
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix7')">
+      <span class="nav-icon">⚫</span> الشاشة السوداء
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix8')">
+      <span class="nav-icon">👆</span> توقف اللمس
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix9')">
+      <span class="nav-icon">🌡️</span> الحرارة الزائدة
+    </div>
+    <div class="nav-item" data-color="fix" onclick="showPage('fix10')">
+      <span class="nav-icon">📶</span> لا سيم / واي فاي / رطوبة
+    </div>
+
+    <div class="nav-section">💾 فلاشات USB</div>
+    <div class="nav-item" data-color="usb" onclick="showPage('usb1')">
+      <span class="nav-icon">⚡</span> USB 3.x vs 2.0
+    </div>
+    <div class="nav-item" data-color="usb" onclick="showPage('usb2')">
+      <span class="nav-icon">🔥</span> نصائح المحترفين
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    🛡️ دورة أبو يوسف التقنية<br>
+    من الأساس للاحتراف
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div id="main">
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div id="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-tag">🟢 دورة تقنية متكاملة</div>
+      <h1>أكاديمية<br><span class="hl">أبو يوسف</span> التقنية</h1>
+      <p class="hero-desc">كل شي تحتاجه من كاميرات المراقبة، اختيار الموبايل، الصيانة، وفلاشات USB — بأسلوب المحترفين.</p>
+      <div class="modules-grid">
+        <div class="module-card" data-c="cam" onclick="showPage('cam1')">
+          <div class="mod-icon">📹</div>
+          <div class="mod-title">كاميرات المراقبة</div>
+          <div class="mod-desc">Analog vs IP، أنواع الكاميرات، التنصيب الاحترافي</div>
+          <div class="mod-count mod-count-cam">5 دروس</div>
+        </div>
+        <div class="module-card" data-c="mob" onclick="showPage('mob1')">
+          <div class="mod-icon">📱</div>
+          <div class="mod-title">اختيار الموبايل</div>
+          <div class="mod-desc">الشاشة، المعالج، الرام، الكاميرا، البطارية</div>
+          <div class="mod-count mod-count-mob">6 دروس</div>
+        </div>
+        <div class="module-card" data-c="fix" onclick="showPage('fix1')">
+          <div class="mod-icon">🔧</div>
+          <div class="mod-title">صيانة الموبايل</div>
+          <div class="mod-desc">10 مشاكل شائعة وحلولها الاحترافية</div>
+          <div class="mod-count mod-count-fix">10 دروس</div>
+        </div>
+        <div class="module-card" data-c="usb" onclick="showPage('usb1')">
+          <div class="mod-icon">💾</div>
+          <div class="mod-title">فلاشات USB</div>
+          <div class="mod-desc">كيف تختار الفلاشة الصح ونصائح المحترفين</div>
+          <div class="mod-count mod-count-usb">2 دروس</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ CAMERA PAGES ══════ -->
+
+  <!-- CAM1 -->
+  <div id="page-cam1" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-cam">📹 كاميرات المراقبة — المرحلة الأولى</div>
+      <div class="page-title">Analog vs IP — الفرق الجوهري</div>
+      <div class="page-subtitle">قبل ما تشتري، لازم تعرف المدرستين</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-num num-cam">1</div>
+            <div class="acc-title">منظومة الـ Analog (DVR)<small>الكلاسيكية — سهلة ورخيصة</small></div>
+          </div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:500px">
+          <div class="acc-body-inner">
+            <div class="info-block cam">
+              <strong>🔌 الربط:</strong> كيبل كوكسيال (مثل كيبل الستلايت) واسمه <span class="badge-inline b-cam">RG59</span>
+            </div>
+            <h4>✅ المميزات</h4>
+            <ul class="steps-list">
+              <li><span class="step-n">✓</span> رخيصة الثمن مقارنة بالـ IP</li>
+              <li><span class="step-n">✓</span> سهلة التنصيب — ما تحتاج معرفة ببرمجة الشبكات</li>
+              <li><span class="step-n">✓</span> مناسبة للبيوت والمحلات الصغيرة</li>
+            </ul>
+            <h4>❌ العيوب</h4>
+            <ul class="steps-list">
+              <li><span class="step-n">✗</span> الدقة تقل بزيادة طول الكيبل</li>
+              <li><span class="step-n">✗</span> الأسلاك كثيرة وتدوخ في التنصيب</li>
+              <li><span class="step-n">✗</span> سقف الدقة أقل من الـ IP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-num num-cam">2</div>
+            <div class="acc-title">منظومة الـ IP (NVR)<small>الحديثة — دقة خرافية</small></div>
+          </div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="info-block cam">
+              <strong>🔌 الربط:</strong> كيبل شبكة <span class="badge-inline b-cam">CAT6</span>
+            </div>
+            <h4>✅ المميزات</h4>
+            <ul class="steps-list">
+              <li><span class="step-n">✓</span> دقة خرافية تصل 4K وأعلى</li>
+              <li><span class="step-n">✓</span> تكدر تربطها على سويتش وتمد سلك واحد لمجموعة كاميرات</li>
+              <li><span class="step-n">✓</span> تدعم PoE — نقل الطاقة والبيانات بسلك واحد</li>
+            </ul>
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p><strong>PoE = Power over Ethernet</strong> — يعني السلك الواحد يشيل بيانات + كهرباء. ما تحتاج مصدر طاقة منفصل لكل كاميرا!</p>
+            </div>
+            <h4>❌ العيوب</h4>
+            <ul class="steps-list">
+              <li><span class="step-n">✗</span> أغلى ثمناً</li>
+              <li><span class="step-n">✗</span> تحتاج معرفة بسيطة ببرمجة الـ IP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left">
+            <div class="acc-num num-cam">3</div>
+            <div class="acc-title">متى تختار كل واحدة؟<small>الخلاصة العملية</small></div>
+          </div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <table class="compare-table">
+              <tr><th>الحالة</th><th>الأنسب</th></tr>
+              <tr><td>بيت أو محل صغير، ميزانية محدودة</td><td><span class="badge-inline b-cam">Analog</span></td></tr>
+              <tr><td>مبنى كبير، تحتاج دقة عالية</td><td><span class="badge-inline b-cam">IP</span></td></tr>
+              <tr><td>تريد مراقبة من الجوال بسهولة</td><td><span class="badge-inline b-cam">IP</span></td></tr>
+              <tr><td>ميزانيتك ضيقة وتريد حل سريع</td><td><span class="badge-inline b-cam">Analog</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAM2 -->
+  <div id="page-cam2" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-cam">📹 كاميرات — المرحلة الثانية</div>
+      <div class="page-title">أنواع الكاميرات حسب الشكل والمكان</div>
+      <div class="page-subtitle">لكل مكان نوعه المناسب</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">⚫</div>
+          <div class="acc-title">Dome — كاميرا القبة<small>للداخل — سقف البناية</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <div class="info-block cam"><strong>الشكل:</strong> دائري — تنحط في السقف</div>
+            <ul class="steps-list">
+              <li><span class="step-n">✓</span> للأماكن الداخلية (بنايات، محلات، فنادق)</li>
+              <li><span class="step-n">✓</span> الميزة الذهبية: المقابل ما يعرف وين موجهة بالضبط</li>
+              <li><span class="step-n">✓</span> مظهرها أنيق ومحترم</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🔫</div>
+          <div class="acc-title">Bullet — كاميرا الرصاصة<small>للخارج — تتحمل الطقس</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="info-block cam"><strong>الشكل:</strong> أسطوانية — تنحط في الخارج</div>
+            <ul class="steps-list">
+              <li><span class="step-n">✓</span> قوية وتتحمل مطر وحرارة وغبار</li>
+              <li><span class="step-n">✓</span> منظرها "يخوف" ويثني الحرامي</li>
+              <li><span class="step-n">✓</span> مدى رؤية ليلية أبعد</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🤖</div>
+          <div class="acc-title">PTZ — الكاميرا المتحركة<small>الوحش! تتحكم بيها من الموبايل</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="info-block cam"><strong>PTZ = Pan, Tilt, Zoom</strong> — يمنة يسرة، فوق تحت، تقريب</div>
+            <ul class="steps-list">
+              <li><span class="step-n">✓</span> تتحكم بيها من الموبايل بالكامل</li>
+              <li><span class="step-n">✓</span> زووم قوي جداً — تشوف التفاصيل من بعد</li>
+              <li><span class="step-n">✓</span> تغطي مساحة كبيرة بكاميرا واحدة</li>
+              <li><span class="step-n">✓</span> تقدر تتتبع جسم متحرك تلقائياً</li>
+            </ul>
+            <div class="warn-box">
+              <div class="tip-icon">⚠️</div>
+              <p><strong>العيب:</strong> الأغلى من الثلاثة — خليها للمواقع الكبيرة أو نقاط حساسة معينة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAM3 -->
+  <div id="page-cam3" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-cam">📹 كاميرات — المرحلة الثالثة</div>
+      <div class="page-title">المواصفات اللي تخليك محترف</div>
+      <div class="page-subtitle">لا تسأل بس عن الميجابكسل!</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🔭</div>
+          <div class="acc-title">العدسة (Lens)<small>الزاوية تحدد كل شي</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:350px">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">2.8mm</div><div class="kv-val">زاوية واسعة 🏠</div></div>
+              <div class="kv-item"><div class="kv-key">4mm — 6mm</div><div class="kv-val">زاوية ضيقة، مسافة أبعد 🛣️</div></div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p>للممرات والغرف والمداخل: <strong>2.8mm</strong>. للشوارع والمواقف: <strong>4mm أو 6mm</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🌙</div>
+          <div class="acc-title">الرؤية الليلية<small>IR أو ColorVu؟</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">IR (أشعة تحت حمراء)</div><div class="kv-val">أبيض وأسود بالليل</div></div>
+              <div class="kv-item"><div class="kv-key">ColorVu / Full Color</div><div class="kv-val">ملونة حتى بالظلام 🎨</div></div>
+            </div>
+            <div class="info-block cam">
+              <strong>ColorVu هي الموضة هسة</strong> — تطلع صورة ملونة كاملة حتى في الظلام الدامس. مفيدة جداً لتمييز ألوان السيارات والملابس.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🤖</div>
+          <div class="acc-title">الذكاء الاصطناعي (AI Detection)<small>بشر؟ سيارة؟ قطة؟</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <p>الكاميرات الحديثة تميز بين:</p>
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">👤</div><div class="kv-val">بشر</div></div>
+              <div class="kv-item"><div class="kv-key">🚗</div><div class="kv-val">سيارة</div></div>
+              <div class="kv-item"><div class="kv-key">🐱</div><div class="kv-val">حيوانات</div></div>
+              <div class="kv-item"><div class="kv-key">📦</div><div class="kv-val">أجسام متروكة</div></div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">🏆</div>
+              <p>الـ AI Detection يخليك <strong>ما تصدع راسك بالتنبيهات الكاذبة</strong> — ما يحذرك إلا لما يشوف إنسان فعلاً.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAM4 -->
+  <div id="page-cam4" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-cam">📹 كاميرات — المرحلة الرابعة</div>
+      <div class="page-title">خطوات التنصيب الاحترافي</div>
+      <div class="page-subtitle">شغل إيدك صح من أول مرة</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">📐</div>
+          <div class="acc-title">تحديد الزوايا<small>أهم خطوة قبل الحفر</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:400px">
+          <div class="acc-body-inner">
+            <div class="warn-box">
+              <div class="tip-icon">❌</div>
+              <p><strong>لا تخلي الكاميرا مقابل الشمس مباشرة</strong> — تصير الصورة سوداء زلمة</p>
+            </div>
+            <div class="warn-box">
+              <div class="tip-icon">❌</div>
+              <p><strong>لا تحطها عالية جداً</strong> — راح تطلع بس قمة الراس. الهدف هو الملامح الواضحة.</p>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">✅</div>
+              <p>الارتفاع المثالي <strong>2.5 — 3.5 متر</strong> لتمييز ملامح الوجوه بوضوح.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🔌</div>
+          <div class="acc-title">التسليك الاحترافي<small>Conduit وJunction Box</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span> استخدم <strong>بوري (Conduit)</strong> للأسلاك الخارجية — تحميها من الشمس والحرارة وتمنع تيبسها</li>
+              <li><span class="step-n">2</span> ضع <strong>بكسة (Junction Box)</strong> عند كل كاميرا — تخفي الوصلات وتحميها من الرطوبة</li>
+              <li><span class="step-n">3</span> استخدم <strong>سيليكون</strong> على كل وصلة خارجية لمنع تسرب الماء</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">💿</div>
+          <div class="acc-title">الهارد ديسك (HDD)<small>لازم Purple!</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="warn-box">
+              <div class="tip-icon">⚠️</div>
+              <p><strong>الهارد العادي مال الحاسبة ممنوع!</strong> — يحمى ويعطل بسرعة لأنه ما مصمم للتسجيل المستمر 24/7</p>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">✅</div>
+              <p>اختار <strong>WD Purple</strong> — مخصص للمراقبة، مصمم للشغل 24 ساعة 365 يوم، ويتحمل الكتابة المستمرة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-cam">🔐</div>
+          <div class="acc-title">أسرار المحترفين<small>الباور سبلاي والباسورد</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p><strong>Power Supply Box مركزي:</strong> أرتب وأسهل بالصيانة — بدل محولات منفصلة لكل كاميرا</p>
+            </div>
+            <div class="warn-box">
+              <div class="tip-icon">🔐</div>
+              <p><strong>غير الباسورد الافتراضي (admin) دائماً!</strong> — كاميرات المراقبة أكثر شي يتعرض للاختراق إذا بقى الباسورد ضعيف.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAM5 -->
+  <div id="page-cam5" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-cam">📹 كاميرات — المرحلة الخامسة</div>
+      <div class="page-title">الربط على الإنترنت</div>
+      <div class="page-subtitle">بيتك بموبايلك وأنت بأي مكان بالعالم</div>
+    </div>
+    <div class="acc-item open" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <h4>الخطوات</h4>
+          <ul class="steps-list">
+            <li><span class="step-n">1</span> اربط جهاز DVR أو NVR بالراوتر بكيبل LAN</li>
+            <li><span class="step-n">2</span> نصّب التطبيق الخاص بالشركة</li>
+            <li><span class="step-n">3</span> سوي سكان لـ QR Code الموجود بالجهاز</li>
+            <li><span class="step-n">4</span> مبارك عليك — كاميراتك بموبايلك!</li>
+          </ul>
+          <div class="kv-grid">
+            <div class="kv-item"><div class="kv-key">Hikvision</div><div class="kv-val">تطبيق Hik-Connect</div></div>
+            <div class="kv-item"><div class="kv-key">Dahua</div><div class="kv-val">تطبيق DMSS</div></div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">🌍</div>
+            <p>بعد الربط تكدر تشوف الكاميرات وأنت بأي مكان بالعالم — حتى من السفر!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ MOBILE PAGES ══════ -->
+
+  <!-- MOB1 -->
+  <div id="page-mob1" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — الشاشة</div>
+      <div class="page-title">الشاشة — العين اللي يشوف بيها</div>
+      <div class="page-subtitle">AMOLED وRefresh Rate والفرق الحقيقي</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">🖥️</div>
+          <div class="acc-title">نوع الشاشة<small>AMOLED vs LCD</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:400px">
+          <div class="acc-body-inner">
+            <table class="compare-table">
+              <tr><th>النوع</th><th>الألوان</th><th>الأسود</th><th>الشحن</th></tr>
+              <tr><td><span class="badge-inline b-mob">AMOLED</span></td><td>تجنن 🎨</td><td>حقيقي أسود</td><td>يوفر 🔋</td></tr>
+              <tr><td><span class="badge-inline">LCD</span></td><td>جيدة</td><td>رمادي</td><td>أكثر استهلاك</td></tr>
+            </table>
+            <div class="tip-box">
+              <div class="tip-icon">🏆</div>
+              <p><strong>المحترف يختار AMOLED أو Super AMOLED</strong> — الأسود فيها حقيقي لأن كل بكسل يضيء لوحده.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">🔄</div>
+          <div class="acc-title">معدل التحديث (Refresh Rate)<small>90Hz، 120Hz — الموبايل يطير</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">60Hz</div><div class="kv-val">قديم — تحسه بطيء 🐌</div></div>
+              <div class="kv-item"><div class="kv-key">90Hz</div><div class="kv-val">جيد — حد أدنى مقبول</div></div>
+              <div class="kv-item"><div class="kv-key">120Hz</div><div class="kv-val">سلس جداً ✨</div></div>
+              <div class="kv-item"><div class="kv-key">144Hz+</div><div class="kv-val">للألعاب الثقيلة 🎮</div></div>
+            </div>
+            <div class="warn-box">
+              <div class="tip-icon">⚠️</div>
+              <p><strong>لا تقبل بأقل من 90Hz</strong> — الفرق واضح جداً بالتصفح اليومي وتقليب الصفحات.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOB2 -->
+  <div id="page-mob2" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — المعالج</div>
+      <div class="page-title">المعالج — گلب الموبايل</div>
+      <div class="page-subtitle">هنا مربط الفرس</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">👑</div>
+          <div class="acc-title">الفئة العليا (Flagship)<small>أقوى ما في السوق</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">Android</div><div class="kv-val">Snapdragon 8 Gen 2 / 3</div></div>
+              <div class="kv-item"><div class="kv-key">Apple</div><div class="kv-val">A17 / A18 Pro</div></div>
+              <div class="kv-item"><div class="kv-key">Samsung</div><div class="kv-val">Exynos 2400 (جديد)</div></div>
+              <div class="kv-item"><div class="kv-key">Dimensity</div><div class="kv-val">9200 / 9300</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">💪</div>
+          <div class="acc-title">الفئة المتوسطة<small>توازن ممتاز بين السعر والأداء</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">Snapdragon</div><div class="kv-val">7 Series</div></div>
+              <div class="kv-item"><div class="kv-key">Dimensity</div><div class="kv-val">8000 وفوق</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">⚠️</div>
+          <div class="acc-title">ابتعد عنهم!<small>معالجات تتجنب</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="warn-box">
+              <div class="tip-icon">🚫</div>
+              <p><strong>Exynos القديمة</strong> وبعض <strong>MediaTek الرخيصة جداً</strong> — تحمى وتصرف شحن وتصير "صوبة" بعد شهور</p>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p>إذا المعالج تعبان، الموبايل ورا شهر يصير بطيء — مهما كانت باقي المواصفات ممتازة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOB3 -->
+  <div id="page-mob3" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — الرام والتخزين</div>
+      <div class="page-title">الرام والتخزين — السرعة أهم من الحجم</div>
+      <div class="page-subtitle">الناس تخطأ وتحسب بس المساحة</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">🧠</div>
+          <div class="acc-title">الرام (RAM)<small>ذاكرة التشغيل</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">أقل من 8GB</div><div class="kv-val">🚫 لا تشتري بالـ 2026</div></div>
+              <div class="kv-item"><div class="kv-key">8GB</div><div class="kv-val">✅ حد أدنى مقبول</div></div>
+              <div class="kv-item"><div class="kv-key">12GB</div><div class="kv-val">✅ ممتاز للاستخدام اليومي</div></div>
+              <div class="kv-item"><div class="kv-key">16GB+</div><div class="kv-val">🎮 للألعاب والشغل الثقيل</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">💾</div>
+          <div class="acc-title">نوع التخزين<small>UFS 3.1 أو 4.0 — ضروري!</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <table class="compare-table">
+              <tr><th>النوع</th><th>السرعة</th><th>تأثير على التجربة</th></tr>
+              <tr><td>eMMC (قديم)</td><td>بطيء 🐌</td><td>البرامج تفتح ببطء</td></tr>
+              <tr><td><span class="badge-inline b-mob">UFS 3.1</span></td><td>سريع ⚡</td><td>البرامج تفتح بلمشة</td></tr>
+              <tr><td><span class="badge-inline b-mob">UFS 4.0</span></td><td>أسرع 🚀</td><td>الأفضل الآن</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOB4 -->
+  <div id="page-mob4" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — الكاميرا</div>
+      <div class="page-title">الكاميرا — مو بس ميجابكسل!</div>
+      <div class="page-subtitle">العبرة بالحساس والمعالجة</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">📷</div>
+          <div class="acc-title">فتحة العدسة (Aperture)<small>الرقم الأصغر = ليل أحلى</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">f/1.5 — f/1.7</div><div class="kv-val">🌙 ليلي ممتاز</div></div>
+              <div class="kv-item"><div class="kv-key">f/1.8</div><div class="kv-val">✅ جيد جداً</div></div>
+              <div class="kv-item"><div class="kv-key">f/2.0 وأعلى</div><div class="kv-val">📸 نهاري أفضل</div></div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p>الرقم الأصغر = فتحة أوسع = ضوء أكثر = تصوير ليلي أفضل</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-mob">🎯</div>
+          <div class="acc-title">المثبت البصري (OIS)<small>ضروري جداً!</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="warn-box">
+              <div class="tip-icon">⚠️</div>
+              <p>بدون OIS، الصور تطلع <strong>مغبشة</strong> والفيديو يرجف — خصوصاً بالليل أو أثناء الحركة</p>
+            </div>
+            <div class="tip-box">
+              <div class="tip-icon">✅</div>
+              <p><strong>OIS = Optical Image Stabilization</strong> — مثبت ميكانيكي يعوض اهتزاز يدك. دائماً اطلبه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOB5 -->
+  <div id="page-mob5" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — البطارية</div>
+      <div class="page-title">البطارية والشحن — الطاقة اللي ما تنقطع</div>
+      <div class="page-subtitle">5000mAh وشحن سريع</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <div class="kv-grid">
+            <div class="kv-item"><div class="kv-key">السعة المعيارية</div><div class="kv-val">5000 mAh ✅</div></div>
+            <div class="kv-item"><div class="kv-key">شحن سريع هسة</div><div class="kv-val">67W — 120W ⚡</div></div>
+          </div>
+          <div class="warn-box">
+            <div class="tip-icon">⚠️</div>
+            <p>لا تشتري موبايل يشحن بـ <strong>15 واط</strong> — يمكث ساعتين وأكثر. الوقت ثمين.</p>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">⚡</div>
+            <p>الشاومي وOnePlus وصلوا لـ <strong>120W</strong> — يفلل من 0% لـ 100% بـ 20 دقيقة فقط!</p>
+          </div>
+          <h4>خطة الشراء الذكية — الأسئلة الثلاثة</h4>
+          <ul class="steps-list">
+            <li><span class="step-n">1</span><strong>شگد ميزانيتك؟</strong> — تحصر الخيارات</li>
+            <li><span class="step-n">2</span><strong>شنو أهم شي عندك؟</strong> — تصوير؟ ألعاب؟ واتساب؟</li>
+            <li><span class="step-n">3</span><strong>أندرويد لو آيفون؟</strong> — حتى ما تدوخه</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOB6 -->
+  <div id="page-mob6" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-mob">📱 اختيار الموبايل — جدول التصنيف</div>
+      <div class="page-title">جدول التصنيف السريع</div>
+      <div class="page-subtitle">للحفظ والاستشارة السريعة</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <table class="compare-table">
+            <tr>
+              <th>الفئة</th><th>السعر</th><th>المواصفات</th><th>أمثلة</th>
+            </tr>
+            <tr>
+              <td><span class="badge-inline b-fix">اقتصادية</span></td>
+              <td>تحت $200</td>
+              <td>رام 6GB، FHD، 5000mAh</td>
+              <td>Redmi, Infinix, A-Series</td>
+            </tr>
+            <tr>
+              <td><span class="badge-inline b-mob">متوسطة</span></td>
+              <td>$300 — $500</td>
+              <td>AMOLED 120Hz، شحن سريع، OIS</td>
+              <td>Poco F, A55, Nothing Phone</td>
+            </tr>
+            <tr>
+              <td><span class="badge-inline b-cam">عليا 🏆</span></td>
+              <td>فوق $700</td>
+              <td>أحدث معالج، كاميرا احترافية، IP68</td>
+              <td>S25, iPhone 16 Pro, Pixel 9</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ FIX PAGES ══════ -->
+
+  <!-- FIX1 -->
+  <div id="page-fix1" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 1</div>
+      <div class="page-title">امتلاء الذاكرة رغم المسح</div>
+      <div class="page-subtitle">الكاش والقاعدة البيانات المخفية</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">🔍</div>
+          <div class="acc-title">السبب الحقيقي</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:200px">
+          <div class="acc-body-inner">
+            <p>تراكم <span class="badge-inline b-fix">ملفات الكاش</span> وقاعدة بيانات تطبيقات التواصل — خصوصاً <strong>تليجرام</strong> الذي يخزن كل فيديو شافه.</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">🛠️</div>
+          <div class="acc-title">الحل الاحترافي</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>إعدادات ← التطبيقات ← تليجرام ← إدارة التخزين ← <strong>مسح قاعدة البيانات</strong></li>
+              <li><span class="step-n">2</span>استخدم تطبيق <strong>Files by Google</strong> لمسح Junk Files</li>
+              <li><span class="step-n">3</span>كرر العملية لواتساب ويوتيوب أيضاً</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX2 -->
+  <div id="page-fix2" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 2</div>
+      <div class="page-title">استنزاف البطارية المفاجئ</div>
+      <div class="page-subtitle">تطبيق شاذ يأكل الشحن بالخلفية</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">🔍</div><div class="acc-title">الحل خطوة بخطوة</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:400px">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>إعدادات ← البطارية ← <strong>استهلاك البطارية</strong></li>
+              <li><span class="step-n">2</span>شوف أكثر تطبيق سحب شحن — إذا مو منطقي فهو المشكلة</li>
+              <li><span class="step-n">3</span>سوي له <strong>Force Stop</strong> أو امسحه</li>
+              <li><span class="step-n">4</span>أغلق <strong>البحث عن أجهزة قريبة</strong> و<strong>GPS</strong> لما ما تحتاجهم</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX3 -->
+  <div id="page-fix3" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 3</div>
+      <div class="page-title">Boot Loop — الجهاز يشتغل ويطفى</div>
+      <div class="page-subtitle">تعليق على الشعار — حل بلا فرمتة</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">1</div><div class="acc-title">Force Restart أولاً</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">آيفون</div><div class="kv-val">تعلية سريعة ← نصية سريعة ← ضغط مستمر على Power</div></div>
+              <div class="kv-item"><div class="kv-key">أندرويد</div><div class="kv-val">Power + نصية الصوت — 10 ثواني</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">2</div><div class="acc-title">Recovery Mode — إذا ما فاد</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p>ادخل Recovery Mode وسوي <strong>Wipe Cache Partition</strong> — يمسح الكاش فقط بدون مسح بياناتك الشخصية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX4 -->
+  <div id="page-fix4" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 4</div>
+      <div class="page-title">متجر بلاي ما يشتغل</div>
+      <div class="page-subtitle">تضارب خدمات جوجل</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <ul class="steps-list">
+            <li><span class="step-n">1</span>إعدادات ← التطبيقات ← <strong>Google Play Store</strong> ← Clear Data + Clear Cache</li>
+            <li><span class="step-n">2</span>كرر نفس الشي لـ <strong>Google Play Services</strong></li>
+            <li><span class="step-n">3</span>أطفي الموبايل وشغله</li>
+            <li><span class="step-n">4</span>يرجع يشتغل طبيعي ✅</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX5 -->
+  <div id="page-fix5" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 5</div>
+      <div class="page-title">اختراق وإعلانات مزعجة</div>
+      <div class="page-subtitle">تطبيق APK خبيث</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">🦠</div><div class="acc-title">كيف تكشف الفيروس وتمسحه</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>افتح قائمة التطبيقات</li>
+              <li><span class="step-n">2</span>دور على تطبيق <strong>ما له أيقونة</strong> أو <strong>اسمه فراغ</strong> — هذا هو الفيروس</li>
+              <li><span class="step-n">3</span>امسحه فوراً</li>
+              <li><span class="step-n">4</span>أغلق خيار <strong>"تنصيب من مصادر غير معروفة"</strong></li>
+            </ul>
+            <div class="warn-box">
+              <div class="tip-icon">🚫</div>
+              <p><strong>لا تنصب APK من مواقع مجهولة أبداً</strong> — متجر بلاي هو المصدر الآمن الوحيد.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX6 -->
+  <div id="page-fix6" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 6</div>
+      <div class="page-title">السماعة ناصية أو مكتومة</div>
+      <div class="page-subtitle">أتربة سادة الفتحات</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <ul class="steps-list">
+            <li><span class="step-n">1</span>استخدم <strong>فرشاة أسنان خشنة وجافة</strong> وحركها بخفة على فتحات السماعة</li>
+            <li><span class="step-n">2</span>شغّل فيديو من يوتيوب اسمه <strong>"Frequency to clean speakers"</strong></li>
+            <li><span class="step-n">3</span>الترددات العالية تنفض التراب من الداخل تلقائياً</li>
+          </ul>
+          <div class="warn-box">
+            <div class="tip-icon">⚠️</div>
+            <p>لا تستخدم <strong>دبوس أو أداة معدنية حادة</strong> — تخرق الغشاء الداخلي وتتلف السماعة نهائياً.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX7 -->
+  <div id="page-fix7" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 7</div>
+      <div class="page-title">الشاشة السوداء — Black Screen of Death</div>
+      <div class="page-subtitle">الجهاز يشتغل بس الشاشة سودة</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <h4>Hard Reset — 90% من الحالات تنحل</h4>
+          <div class="kv-grid">
+            <div class="kv-item"><div class="kv-key">آيفون</div><div class="kv-val">تعلية سريعة ← نصية سريعة ← ابقى ضاغط Power حتى تطلع التفاحة</div></div>
+            <div class="kv-item"><div class="kv-key">أندرويد</div><div class="kv-val">Power + نصية الصوت — 15 ثانية حتى يرجف</div></div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">✅</div>
+            <p>90% من حالات الشاشة السوداء تنحل بالـ Hard Reset — بدون فتح برغي أو فرمتة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX8 -->
+  <div id="page-fix8" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 8</div>
+      <div class="page-title">توقف اللمس — Touch Not Working</div>
+      <div class="page-subtitle">الشاشة واضحة بس اللمس ميت</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <ul class="steps-list">
+            <li><span class="step-n">1</span>جرب الـ Restart أولاً</li>
+            <li><span class="step-n">2</span>إذا ما فاد، استخدم <strong>وصلة OTG</strong> واربط ماوس حاسبة</li>
+            <li><span class="step-n">3</span>السهم يطلع وتكدر تتحكم بالجهاز</li>
+            <li><span class="step-n">4</span>امسح آخر تطبيقات نصبتها أو سوي نسخة احتياطية</li>
+          </ul>
+          <div class="tip-box">
+            <div class="tip-icon">💡</div>
+            <p>الـ OTG يحول منفذ الشحن لـ USB كامل — يدعم ماوس، كيبورد، وحتى فلاشات!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX9 -->
+  <div id="page-fix9" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشكلة 9</div>
+      <div class="page-title">الحرارة الزائدة — Overheating</div>
+      <div class="page-subtitle">يحمى وهو جيبه!</div>
+    </div>
+    <div class="acc-item" style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+      <div class="acc-body" style="max-height:9999px;">
+        <div class="acc-body-inner" style="padding:1.3rem;">
+          <ul class="steps-list">
+            <li><span class="step-n">1</span>إعدادات ← الحسابات ← أطفي <strong>المزامنة التلقائية</strong> لغير الضروري</li>
+            <li><span class="step-n">2</span>حدّث <strong>Google Play Services</strong> — النسخ القديمة تسبب حرارة</li>
+            <li><span class="step-n">3</span>شوف التطبيق الشاذ بالبطارية واستهلاك المعالج</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIX10 -->
+  <div id="page-fix10" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-fix">🔧 صيانة — مشاكل 10</div>
+      <div class="page-title">لا سيم / واي فاي / رطوبة الشحن</div>
+      <div class="page-subtitle">ثلاث مشاكل شائعة وحلولها</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">📶</div><div class="acc-title">لا يتعرف على السيم كارد<small>IMEI مشكلة</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:300px">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>اطلب الكود <strong>*#06#</strong></li>
+              <li><span class="step-n">2</span>إذا طلع "Unknown" — الجهاز يحتاج إصلاح IMEI (Z3X Box)</li>
+              <li><span class="step-n">3</span>إذا السيريال موجود — المشكلة بيت السيم (هاردوير)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">📡</div><div class="acc-title">واي فاي لونه باهت (Greyed out)<small>ضبط الشبكة</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="tip-box">
+              <div class="tip-icon">💡</div>
+              <p>لا تفرمت الجهاز كله! روح لـ: إعدادات ← الإدارة العامة ← إعادة ضبط ← <strong>إعادة ضبط إعدادات الشبكة فقط</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">💧</div><div class="acc-title">رطوبة منفذ الشحن<small>حساس الرطوبة</small></div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>استخدم <strong>سشوار هواء بارد</strong> (مو حار!) لتجفيف الفتحة</li>
+              <li><span class="step-n">2</span>إعدادات ← التطبيقات ← عرض تطبيقات النظام ← <strong>USB Settings</strong> ← Clear Data</li>
+              <li><span class="step-n">3</span>هاي الحركة تخدع الحساس وتخليه يشحن طبيعي</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-fix">🔋</div><div class="acc-title">يطفى عند 20% — معايرة البطارية</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span>فرّغ الشحن لحد ما يطفى نهائياً</li>
+              <li><span class="step-n">2</span>اشحنه وهو طافي لـ 100%</li>
+              <li><span class="step-n">3</span>شغله وهو بالشاحن، انتظر دقيقتين، افصل</li>
+              <li><span class="step-n">4</span>كرر مرتين — الحساس يرجع يقرأ صح ✅</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ USB PAGES ══════ -->
+
+  <!-- USB1 -->
+  <div id="page-usb1" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-usb">💾 فلاشات USB</div>
+      <div class="page-title">USB 3.x vs 2.0 — الفرق كالسيارة والبايسكل</div>
+      <div class="page-subtitle">لا تشتري USB 2.0 بالـ 2026!</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-usb">⚡</div><div class="acc-title">مقارنة الأجيال</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:350px">
+          <div class="acc-body-inner">
+            <table class="compare-table">
+              <tr><th>الجيل</th><th>السرعة</th><th>التوصية</th></tr>
+              <tr><td><span class="badge-inline b-red">USB 2.0</span></td><td>~25 MB/s</td><td>🚫 تجنب</td></tr>
+              <tr><td><span class="badge-inline b-usb">USB 3.0</span></td><td>~125 MB/s</td><td>✅ مقبول</td></tr>
+              <tr><td><span class="badge-inline b-usb">USB 3.1</span></td><td>~500 MB/s</td><td>✅ ممتاز</td></tr>
+              <tr><td><span class="badge-inline b-usb">USB 3.2</span></td><td>~1000 MB/s</td><td>🏆 الأفضل</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USB2 -->
+  <div id="page-usb2" class="page">
+    <div class="page-header">
+      <div class="page-tag tag-usb">💾 فلاشات — نصائح المحترفين</div>
+      <div class="page-title">الخلطة السرية لاختيار الفلاشة</div>
+      <div class="page-subtitle">نصائح أبو يوسف الذهبية</div>
+    </div>
+    <div class="accordion">
+      <div class="acc-item open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-usb">🏆</div><div class="acc-title">4 معايير لا تتنازل عنها</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body" style="max-height:500px">
+          <div class="acc-body-inner">
+            <ul class="steps-list">
+              <li><span class="step-n">1</span><strong>الجيل:</strong> USB 3.0 كحد أدنى — 3.1 أو 3.2 هو المثالي</li>
+              <li><span class="step-n">2</span><strong>الجسم معدني:</strong> الفلاشات السريعة تحمى والمعدن يوزع الحرارة</li>
+              <li><span class="step-n">3</span><strong>اختبر السرعة:</strong> انقل ملف 5 جيجا — إذا السرعة تنزل وتصعد كثير، فهي رديئة</li>
+              <li><span class="step-n">4</span><strong>الضمان:</strong> SanDisk الأصلية تعطي ضمان 5 سنوات — "ما بيها ضمان" = تقليد أو بالة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-left"><div class="acc-num num-usb">🖥️</div><div class="acc-title">فلاشة المحترف للأنظمة</div></div>
+          <div class="acc-arrow">▼</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="tip-box">
+              <div class="tip-icon">🏆</div>
+              <p>احتفظ بـ <strong>SanDisk Extreme 64GB</strong> مخصصة فقط للأنظمة (Windows 10 و11) — ستدعيلك على السرعة بالتشغيل!</p>
+            </div>
+            <div class="kv-grid">
+              <div class="kv-item"><div class="kv-key">الشركة</div><div class="kv-val">SanDisk (WD)</div></div>
+              <div class="kv-item"><div class="kv-key">الموديل</div><div class="kv-val">Extreme أو Ultra</div></div>
+              <div class="kv-item"><div class="kv-key">الحجم</div><div class="kv-val">64GB للأنظمة</div></div>
+              <div class="kv-item"><div class="kv-key">الاستخدام</div><div class="kv-val">مخصصة للـ Bootable فقط</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mob-nav">
+  <button class="mob-btn active" data-c="home" onclick="showPage('home')">
+    <span class="mob-icon">🏠</span>رئيسية
+  </button>
+  <button class="mob-btn" data-c="cam" onclick="showPage('cam1')">
+    <span class="mob-icon">📹</span>كاميرات
+  </button>
+  <button class="mob-btn" data-c="mob" onclick="showPage('mob1')">
+    <span class="mob-icon">📱</span>موبايل
+  </button>
+  <button class="mob-btn" data-c="fix" onclick="showPage('fix1')">
+    <span class="mob-icon">🔧</span>صيانة
+  </button>
+  <button class="mob-btn" data-c="usb" onclick="showPage('usb1')">
+    <span class="mob-icon">💾</span>USB
+  </button>
+</nav>
+
+<script>
+function showPage(id) {
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+
+  // update sidebar nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+
+  // update mobile nav
+  document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+  const colorMap = {
+    home: 'home',
+    cam1:'cam',cam2:'cam',cam3:'cam',cam4:'cam',cam5:'cam',
+    mob1:'mob',mob2:'mob',mob3:'mob',mob4:'mob',mob5:'mob',mob6:'mob',
+    fix1:'fix',fix2:'fix',fix3:'fix',fix4:'fix',fix5:'fix',
+    fix6:'fix',fix7:'fix',fix8:'fix',fix9:'fix',fix10:'fix',
+    usb1:'usb',usb2:'usb',
+  };
+  const color = colorMap[id] || 'home';
+  const mobBtn = document.querySelector(`.mob-btn[data-c="${color}"]`);
+  if (mobBtn) mobBtn.classList.add('active');
+
+  // scroll to top
+  document.getElementById('main').scrollTop = 0;
+  window.scrollTo(0, 0);
+
+  closeSidebar();
+}
+
+function toggleAcc(header) {
+  const item = header.closest('.acc-item');
+  const body = item.querySelector('.acc-body');
+  const isOpen = item.classList.contains('open');
+
+  if (isOpen) {
+    item.classList.remove('open');
+    body.style.maxHeight = '0';
+  } else {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 50 + 'px';
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// init open accordions
+document.querySelectorAll('.acc-item.open').forEach(item => {
+  const body = item.querySelector('.acc-body');
+  if (body && body.style.maxHeight === '' || body.style.maxHeight === '0px') {
+    body.style.maxHeight = body.scrollHeight + 50 + 'px';
+  }
+});
+</script>
+</body>
+</html>
